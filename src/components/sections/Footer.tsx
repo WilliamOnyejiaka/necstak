@@ -42,8 +42,8 @@ export default function Footer() {
             <p className="text-3xl leading-tight tracking-tight md:text-4xl">
               Have a product in mind? <span className="serif italic text-accent">Let’s ship it.</span>
             </p>
-            <a href="mailto:hello@necstak.com" className="mt-6 inline-block border-b border-fg pb-1 text-xl">
-              <RollText>hello@necstak.com</RollText>
+            <a href="mailto:ibekweprecious64561@gmail.com" className="mt-6 inline-block border-b border-fg pb-1 text-xl">
+              <RollText>ibekweprecious64561@gmail.com</RollText>
             </a>
           </div>
           {cols.map((c) => (
@@ -78,7 +78,7 @@ export default function Footer() {
           </div>
           <div className="mt-6 flex justify-between font-mono text-xs uppercase tracking-widest text-muted">
             <span>© 2026 Necstak Technologies</span>
-            <span>Engineered with care</span>
+            <span>Mobile · Web · APIs · Data</span>
           </div>
         </div>
       </div>

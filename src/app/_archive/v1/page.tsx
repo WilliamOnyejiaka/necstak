@@ -5,6 +5,7 @@ import Marquee from "@/components/sections/Marquee";
 import Manifesto from "@/components/sections/Manifesto";
 import Work from "@/components/sections/Work";
 import Gallery from "@/components/sections/Gallery";
+import Projects from "@/components/sections/Projects";
 import Services from "@/components/sections/Services";
 import Stack from "@/components/sections/Stack";
 import Stats from "@/components/sections/Stats";
@@ -24,6 +25,7 @@ export default function Home() {
         <Manifesto />
         <Work />
         <Gallery />
+        <Projects />
         <Services />
         <Stack />
         <Marquee

@@ -137,7 +137,7 @@ export default function Nav() {
           ))}
         </ul>
         <div className="flex flex-wrap justify-between gap-6 font-mono text-xs uppercase tracking-widest">
-          <span data-menu-meta>hello@necstak.com</span>
+          <span data-menu-meta>ibekweprecious64561@gmail.com</span>
           <span data-menu-meta>Instagram — Dribbble — LinkedIn</span>
           <span data-menu-meta>© 2026 Necstak Technologies</span>
         </div>
