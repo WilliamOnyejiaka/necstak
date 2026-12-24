@@ -34,7 +34,7 @@ export default function CTA() {
         <div data-cta-btn className="mt-12">
           <Magnetic strength={0.5}>
             <a
-              href="mailto:hello@necstak.com"
+              href="mailto:ibekweprecious64561@gmail.com"
               data-cursor="Mail"
               className="group relative flex h-40 w-40 items-center justify-center overflow-hidden rounded-full bg-black text-sm font-medium uppercase tracking-widest text-fg md:h-48 md:w-48"
             >

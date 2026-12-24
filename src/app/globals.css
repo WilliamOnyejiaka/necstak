@@ -99,3 +99,150 @@ body {
   100% { transform: translateY(100%); }
 }
 @keyframes blink { 50% { opacity: 0; } }
+
+/* ───────────────────────── v2: light, precise, engineering-first ───────────────────────── */
+.v2 {
+  --paper: #f7f7f5;
+  --surface: #ffffff;
+  --ink: #0b0b0c;
+  --muted: #6b6b72;
+  --blue: #2b3dff;
+  --blue-soft: #eef0ff;
+  --rule: rgba(11, 11, 12, 0.09);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+html:has(.v2), html:has(.v2) body { background: #f7f7f5; }
+/* locks a subtree to the light palette regardless of the current scroll theme */
+.v2 .theme-light {
+  --paper: #f7f7f5; --surface: #ffffff; --ink: #0b0b0c; --muted: #6b6b72;
+  --rule: rgba(11, 11, 12, 0.09); --blue: #2b3dff; --blue-soft: #eef0ff;
+}
+.v2 ::selection { background: var(--blue); color: #fff; }
+.v2 .mono { font-family: var(--font-geist-mono), monospace; }
+.v2 .label {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.v2 .label::before { content: ""; width: 6px; height: 6px; background: var(--blue); border-radius: 2px; }
+.v2 .panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(11,11,12,0.04), 0 24px 48px -32px rgba(11,11,12,0.18);
+}
+.v2 .grid-lines {
+  background-image: linear-gradient(to right, var(--rule) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+}
+.v2 .stripe {
+  background-image: repeating-linear-gradient(-45deg, currentColor 0 1px, transparent 1px 8px);
+}
+@media (pointer: fine) {
+  .v2 { cursor: auto; }
+  .v2 a, .v2 button, .v2 [data-hover] { cursor: pointer; }
+}
+@keyframes v2-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes v2-pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+
+/* ───────────────────────── v3: warm, refined, 3D ───────────────────────── */
+.v3 {
+  --c-bg: #f5f2ec;
+  --c-fg: #141213;
+  --orange: #ff5b2e;
+  --violet: #6d5cff;
+  --lime: #cfe86a;
+  --pink: #f4a6c8;
+  --cream: #f5f2ec;
+  --sand: #ebe6dc;
+  --ink3: #141213;
+  --line3: color-mix(in oklab, currentColor 14%, transparent);
+  background: var(--c-bg);
+  color: var(--c-fg);
+  transition: background-color 0.8s cubic-bezier(.6,0,.2,1), color 0.8s cubic-bezier(.6,0,.2,1);
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-variation-settings: "wdth" 92;
+}
+html:has(.v3), html:has(.v3) body { background: #f5f2ec; }
+.v3 ::selection { background: var(--orange); color: #fff; }
+.v3 .dm { font-family: var(--font-dmmono), monospace; letter-spacing: 0.02em; }
+.v3 .card3 {
+  border: 1px solid var(--line3);
+  border-radius: 28px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 30px 60px -40px rgba(20,18,19,0.35);
+}
+.v3 .eyebrow {
+  font-family: var(--font-dmmono), monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.v3 .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--orange); }
+.v3 .rule { border-color: var(--line3); }
+@keyframes v3-spin { to { transform: rotate(360deg); } }
+
+/* ───────────────────────── v4: deep space, aurora & glass ───────────────────────── */
+.v4 {
+  --space: #05060f;
+  --a1: #7b5cff;
+  --a2: #ff5ec4;
+  --a3: #36d6ff;
+  --a4: #7dffb2;
+  background: var(--space);
+  color: #e9ebff;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+html:has(.v4), html:has(.v4) body { background: #05060f; }
+.v4 ::selection { background: var(--a2); color: #fff; }
+.v4 .syne { font-family: var(--font-syne), sans-serif; }
+.v4 .glass {
+  background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+.v4 .grad-text {
+  background: linear-gradient(90deg, var(--a3), var(--a1) 35%, var(--a2) 65%, var(--a4));
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: v4-shift 6s ease-in-out infinite alternate;
+}
+@keyframes v4-shift { to { background-position: 100% 0; } }
+
+/* spinning conic gradient border */
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.v4 .spin-border {
+  position: relative;
+  isolation: isolate;
+}
+.v4 .spin-border::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--ang), transparent 0deg, var(--a3) 60deg, var(--a1) 120deg, var(--a2) 180deg, transparent 240deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: v4-ang 4s linear infinite;
+  z-index: -1;
+}
+@keyframes v4-ang { to { --ang: 360deg; } }
+.v4 .fade-x { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+@keyframes v4-aurora {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(8%, -6%) scale(1.15) rotate(20deg); }
+  100% { transform: translate(-6%, 4%) scale(0.95) rotate(-10deg); }
+}
